@@ -80,26 +80,6 @@
     height: auto;
     transform: translate(calc(-50% + var(--x, 0) * -6px), calc(var(--y, 0) * -4px));
   }
-  .portrait {
-    position: relative;
-    width: var(--portrait);
-    aspect-ratio: 1 / .9;
-    margin: 0 auto;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(#000 70%, transparent 98%);
-    mask-image: linear-gradient(#000 70%, transparent 98%);
-  }
-  .portrait img {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: auto;
-    display: block;
-    filter: drop-shadow(0 10px 14px rgba(4, 18, 60, .6));
-    transform: translate(calc(var(--x, 0) * 9px), calc(var(--y, 0) * 5px));
-  }
-  .scene, .portrait img { transition: transform .25s ease-out; }
   .title { position: relative; margin-top: calc(var(--portrait) * -.14); }
   h1 {
     font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", "Batang", serif;
@@ -119,121 +99,16 @@
     text-shadow: 0 2px 3px rgba(4, 18, 60, .6);
   }
 
-  /* 책장 */
-  .bookcase {
-    margin-top: 20px;
-    padding: 10px 10px 16px;
-    border-radius: 8px 8px 3px 3px;
-    background:
-      repeating-linear-gradient(90deg, rgba(90, 50, 10, .1) 0 1px, transparent 1px 7px),
-      linear-gradient(90deg, var(--wood-light), var(--wood) 5%, var(--wood) 95%, var(--wood-dark));
-    box-shadow: inset 0 2px 0 #ffdf9f, inset 0 -3px 0 var(--wood-dark), 0 16px 26px rgba(4, 18, 60, .55);
-  }
-  .shelf {
-    list-style: none;
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    padding: 14px 13px 0 9px;
-    background: linear-gradient(rgba(20, 9, 0, .6), transparent 34px), linear-gradient(90deg, rgba(20, 9, 0, .5), transparent 16px calc(100% - 16px), rgba(20, 9, 0, .3)), var(--wood-back);
-  }
-  /* 선반 판 */
-  .shelf + .shelf, .bookcase::after { border-top: 12px solid var(--wood); }
-  .shelf + .shelf { border-image: linear-gradient(var(--wood-light), var(--wood) 45%, var(--wood-dark)) 12 0 0 / 12px 0 0; }
-  .shelf li { flex: 1 1 0; min-width: 0; }
-  .stack { flex-direction: column; align-items: stretch; gap: 0; }
-  .stack li { flex: none; }
-  .stack li + li { margin-left: 10px; margin-right: 6px; }
 
-  /* 장식용 책들 */
-  .deco::before {
-    content: "";
-    flex: none;
-    width: 27px;
-    height: calc(var(--book) * .84);
-    border-radius: 2px 2px 0 0;
-    background:
-      linear-gradient(transparent 14%, rgba(255, 226, 140, .85) 14% 17%, transparent 17% 78%, rgba(255, 226, 140, .85) 78% 81%, transparent 81%),
-      linear-gradient(90deg, #2d62c9, #1a429a 8px, #0c2866 9px, #f0b72b 9px, #c98a12 17px, #7d5407 18px, #e8eefc 18px, #a9bce6);
-    box-shadow: 3px 0 5px rgba(0, 0, 0, .4);
-  }
-  .deco.end::before { order: 1; transform: rotate(-5deg); transform-origin: 0 100%; margin-left: 2px; }
 
-  a {
-    position: relative;
-    display: flex;
-    align-items: center;
-    color: var(--navy);
-    font-weight: 700;
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-    transition: transform .16s ease-out;
-  }
-  a svg { flex: none; }
-  a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; z-index: 2; }
 
-  /* 눕혀 놓은 책 (책등이 보임) */
-  .stack a {
-    --c: #fff8e6;
-    --e: #b9a983;
-    min-height: var(--lying);
-    gap: 12px;
-    padding: 6px 22px 6px 24px;
-    border-radius: 7px 4px 4px 7px;
-    background:
-      linear-gradient(90deg, transparent 10px, rgba(11, 36, 84, .75) 10px 13px, transparent 13px calc(100% - 13px), rgba(11, 36, 84, .75) calc(100% - 13px) calc(100% - 10px), transparent calc(100% - 10px)),
-      linear-gradient(rgba(255, 255, 255, .6), transparent 32%, transparent 68%, rgba(70, 40, 0, .35)),
-      var(--c);
-    box-shadow: inset 0 -2px 0 var(--e), 0 4px 6px rgba(0, 0, 0, .5);
-    font-size: 1.125rem;
-    letter-spacing: -0.01em;
-  }
-  .stack .main a { --c: var(--yellow); --e: #b87c00; }
-  .stack a svg { width: 36px; height: 36px; }
-  .stack a .go { width: 18px; height: 18px; margin-left: auto; }
 
-  /* 표지가 보이게 세운 책 */
-  .cover {
-    flex-direction: column;
-    justify-content: space-between;
-    height: var(--book);
-    padding: 12px 3px 7px 10px;
-    border-radius: 3px 5px 0 3px;
-    background:
-      linear-gradient(90deg, rgba(0, 0, 0, .32) 0 2px, rgba(255, 255, 255, .34) 2px 4px, transparent 4px 6px, rgba(0, 0, 0, .3) 6px 8px, transparent 11px),
-      linear-gradient(155deg, rgba(255, 255, 255, .3), transparent 45%, rgba(0, 0, 0, .22)),
-      var(--c);
-    box-shadow: 1px 0 0 #fffdf4, 2px 0 0 #d9cfb4, 3px 0 0 #fffdf4, 4px 0 0 #d9cfb4, 5px 0 0 #fffdf4, 7px 0 0 -1px rgba(0, 0, 0, .55), 11px 2px 9px rgba(0, 0, 0, .55);
-  }
-  .shelf li:nth-child(2) .cover { height: calc(var(--book) * .94); }
-  .cover svg { width: 44px; height: 44px; }
-  .cover span {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    min-height: 40px;
-    padding: 2px 0;
-    border-radius: 3px;
-    background: var(--paper);
-    box-shadow: inset 0 0 0 1px rgba(11, 36, 84, .28);
-    font-size: 0.8125rem;
-    line-height: 1.25;
-    letter-spacing: -0.05em;
-    text-align: center;
-  }
 
-  /* 책을 꺼내는 느낌 */
   @media (hover: hover) {
-    a.cover:hover { transform: translateY(-9px) rotate(-2deg); z-index: 1; }
-    .stack a:hover { transform: translateX(10px); }
   }
-  a.cover:active { transform: translateY(-5px) scale(1.04); }
-  .stack a:active { transform: translateX(6px); }
 
   @media (max-width: 374px) {
-    .deco::before { display: none; }
     .title p { font-size: 1rem; }
-    .stack a { font-size: 1rem; gap: 10px; padding-left: 20px; padding-right: 18px; }
   }
 
   /* 2) 태블릿 세로 */
@@ -243,19 +118,8 @@
     .sign { font-size: 1.25rem; padding: 9px 26px 11px; }
     h1 { font-size: 3.75rem; }
     .title p { font-size: 1.375rem; }
-    .bookcase { margin-top: 28px; padding: 14px 14px 22px; }
-    .shelf { gap: 24px; padding: 20px 26px 0 20px; }
-    .stack { gap: 0; }
-    .deco::before { width: 54px; background-size: 100% 100%, 27px 100%; }
-    .stack a { font-size: 1.375rem; gap: 18px; padding-left: 30px; padding-right: 30px; }
-    .stack a svg { width: 48px; height: 48px; }
-    .stack a .go { width: 24px; height: 24px; }
-    .cover { padding: 20px 9px 10px 16px; }
-    .cover svg { width: 68px; height: 68px; }
-    .cover span { min-height: 46px; font-size: 1.0625rem; }
   }
 
-  /* 3) PC와 가로로 눕힌 태블릿: 왼쪽 연구소장, 오른쪽 책장 */
   @media (min-width: 960px) {
     :root { --portrait: min(36vw, 56vh, 500px); --book: clamp(130px, 21vh, 190px); --lying: clamp(58px, 9vh, 80px); --floor: 13vh; }
     main {
@@ -270,13 +134,7 @@
     }
     header { align-self: center; }
     .scene { width: min(calc(var(--portrait) * 1.32), 100%); }
-    .shelf.deco { gap: 18px; }
-    .deco::before { width: 36px; background-size: 100% 100%, 36px 100%; }
     h1 { font-size: clamp(3.25rem, 5vw, 4.5rem); }
-    .bookcase { margin-top: 0; }
-    .cover { padding-top: 14px; }
-    .cover svg { width: clamp(48px, 8vh, 68px); height: clamp(48px, 8vh, 68px); }
-    .cover span { min-height: 38px; font-size: clamp(0.875rem, 1.05vw, 1rem); }
   }
 
   /* 4) 가로로 눕힌 스마트폰 */
@@ -295,16 +153,6 @@
     .sign { font-size: 0.8125rem; padding: 4px 12px 5px; }
     h1 { font-size: 2.125rem; }
     .title p { font-size: 0.9375rem; margin-top: 4px; }
-    .bookcase { margin-top: 0; padding: 8px 8px 12px; }
-    .shelf { padding: 9px 16px 0 12px; }
-    .shelf.deco { gap: 16px; }
-    .deco::before { width: 27px; background-size: auto; }
-    .stack a { font-size: 1rem; padding: 4px 24px; gap: 12px; }
-    .stack a svg { width: 30px; height: 30px; }
-    .stack a .go { width: 16px; height: 16px; }
-    .cover { padding: 6px 5px 5px 11px; }
-    .cover svg { width: 38px; height: 38px; }
-    .cover span { min-height: 24px; font-size: 0.8125rem; }
   }
 
   /* 5) 게임 장면 같은 3D 공간 (--x, --y: PC 마우스 위치 -1~1) */
@@ -391,9 +239,6 @@
   .bot { animation: bob 2.6s ease-in-out infinite alternate; }
   @keyframes bob { to { transform: translateY(-7px); } }
 
-  /* 인물은 책상 뒤에 */
-  .portrait { -webkit-mask-image: none; mask-image: none; }
-  .portrait img { filter: drop-shadow(0 6px 14px rgba(4, 18, 60, .7)); }
   .title {
     width: min(100%, calc(var(--portrait) * 1.24));
     margin: calc(var(--portrait) * -.05) auto 0;
@@ -421,121 +266,17 @@
   }
   .title p { margin-top: 4px; }
 
-  /* 두께가 있는 책장 */
-  .bookcase {
-    position: relative;
-    border-radius: 0;
-    transform-style: preserve-3d;
-    transform-origin: 50% -35%;
-    transform: perspective(1100px) rotateY(var(--turn, 0deg));
-    box-shadow: inset 0 2px 0 #ffdf9f, inset 0 -3px 0 var(--wood-dark), 0 26px 30px rgba(3, 12, 40, .7);
-    transition: transform .3s ease-out;
-  }
-  .bookcase::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 100%;
-    height: 130px;
-    transform-origin: 50% 100%;
-    transform: rotateX(90deg);
-    background: linear-gradient(#a86f22, #f7d08a);
-  }
-  .bookcase::after {
-    content: "";
-    position: absolute;
-    border: 0;
-    top: 0;
-    bottom: 0;
-    right: 100%;
-    width: 130px;
-    transform-origin: 100% 50%;
-    transform: rotateY(-90deg);
-    background: repeating-linear-gradient(90deg, rgba(40, 20, 0, .2) 0 1px, transparent 1px 8px), linear-gradient(90deg, #5b3a14, #a06c2a);
-  }
 
-  /* 칸마다 원근: 위에서 살짝 내려다보는 시점 */
-  .shelf {
-    position: relative;
-    perspective: calc(var(--book) * 5);
-    perspective-origin: 22% -115%;
-    background: linear-gradient(rgba(12, 5, 0, .72), transparent 46px), linear-gradient(90deg, rgba(12, 5, 0, .65), transparent 24px calc(100% - 24px), rgba(12, 5, 0, .45)), radial-gradient(70% 90% at 50% 60%, #7d4e1c, #472a0b);
-  }
-  /* 책이 li 평면보다 뒤에 있어 li가 클릭을 가로채지 않게 함 */
-  .shelf li { position: relative; z-index: 1; transform-style: preserve-3d; pointer-events: none; }
-  .bookcase, .shelf { pointer-events: none; }
-  .shelf { transform: translateZ(1px); }
-  .shelf a { pointer-events: auto; }
-  .deco::before { position: relative; z-index: 1; }
-  .shelf::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: calc(var(--book) * .55);
-    transform-origin: 50% 100%;
-    transform: rotateX(90deg);
-    background: linear-gradient(#5f3a12, #e3af5e);
-  }
 
-  /* 책: 앞표지 + 책등(왼쪽) + 종이(윗면) */
-  a { transform-style: preserve-3d; transition: transform .22s cubic-bezier(.3, 1.4, .5, 1); }
-  a::before, a::after { content: ""; position: absolute; }
-  .cover {
-    --rest: translateZ(-8px) rotateY(19deg);
-    border-radius: 0 3px 2px 0;
-    transform-origin: 0 100%;
-    transform: var(--rest);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16), 10px 4px 14px rgba(0, 0, 0, .55);
-  }
-  .cover::before {
-    left: 0;
-    right: 0;
-    bottom: 100%;
-    height: var(--thick);
-    transform-origin: 50% 100%;
-    transform: rotateX(90deg);
-    background: repeating-linear-gradient(#fffdf4 0 2px, #cfc4a4 2px 3px);
-    border: solid rgba(20, 10, 0, .55);
-    border-width: 2px 0 2px 3px;
-  }
-  .cover::after {
-    top: 0;
-    bottom: 0;
-    right: 100%;
-    width: var(--thick);
-    transform-origin: 100% 50%;
-    transform: rotateY(-90deg);
-    background: linear-gradient(transparent 10%, rgba(255, 226, 140, .9) 10% 13%, transparent 13% 84%, rgba(255, 226, 140, .9) 84% 87%, transparent 87%), linear-gradient(90deg, rgba(0, 0, 0, .6), rgba(0, 0, 0, .25)), var(--c);
-  }
-  .stack a { border-radius: 2px; }
-  .stack a::before {
-    left: 0;
-    right: 0;
-    bottom: 100%;
-    height: calc(var(--book) * .42);
-    transform-origin: 50% 100%;
-    transform: rotateX(90deg);
-    background: linear-gradient(rgba(60, 30, 0, .45), rgba(255, 255, 255, .35)), var(--c);
-  }
-  .stack a::after, .stack li + li a::before { display: none; }
 
-  /* 책이 앞으로 튀어나옴 */
   @media (hover: hover) {
-    a.cover:hover { transform: translateZ(46px) translateY(-6px) rotateY(6deg); }
-    .stack a:hover { transform: translateZ(30px); }
   }
-  a.cover:active { transform: translateZ(34px) translateY(-4px) rotateY(4deg); }
-  .stack a:active { transform: translateZ(18px); }
 
   @media (min-width: 960px) {
     body { overflow-x: clip; }
     main { align-items: end; overflow: visible; }
     .scene { width: calc(var(--portrait) * .43); }
     header { align-self: end; }
-    .bookcase { --turn: calc(7deg + var(--x, 0) * 5deg); }
     .title { padding: 18px 12px 30px; }
   }
   @media (orientation: landscape) and (max-width: 959px) and (max-height: 500px) {
@@ -706,45 +447,121 @@
   @keyframes land { 0% { transform: translateY(-440px); animation-timing-function: ease-in; } 38% { transform: none; } 50% { transform: translateY(6px) scaleY(.87); } 68% { transform: translateY(6px) scaleY(.87); } 100% { transform: none; } }
   @keyframes flare { 0%, 40% { transform: rotate(24deg); } 100% { transform: rotate(4deg); } }
 
-  /* 가독성: 큰 글자, 덜 기울인 책, 또렷한 이름표 */
+  /* 가독성: 또렷한 이름표 */
   .title { background: linear-gradient(#ffd75a, #ffd75a) 50% calc(100% - 7px) / calc(100% - 28px) 3px no-repeat, linear-gradient(#0c2a6b, #061a48); }
   .title p { color: #ffeeb8; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; }
-  .stack a { font-size: 1.1875rem; font-weight: 800; letter-spacing: -0.03em; }
-  .cover { --rest: translateZ(-8px) rotateY(11deg); padding: 10px 4px 7px 9px; }
-  .cover span { min-height: 46px; font-size: 1rem; font-weight: 800; letter-spacing: -0.05em; background: #fff; }
-  .shelf { perspective-origin: 40% -95%; }
-  @media (max-width: 599px) { .deco::before { display: none; } }
   @media (max-width: 374px) {
     .title p { font-size: 0.9375rem; }
-    .stack a { font-size: 1.0625rem; letter-spacing: -0.04em; }
-    .cover span { font-size: 0.8125rem; letter-spacing: -0.07em; }
   }
   @media (min-width: 600px) {
     .title p { font-size: 1.5rem; }
-    .stack a { font-size: 1.625rem; }
-    .cover { padding: 18px 9px 10px 15px; }
-    .cover span { min-height: 54px; font-size: 1.1875rem; }
   }
   @media (min-width: 960px) {
     .title p { font-size: 1.375rem; }
-    .stack a { font-size: 1.5rem; }
-    .cover { padding: 14px 7px 8px 13px; }
-    .cover svg { width: clamp(44px, 7.5vh, 64px); height: clamp(44px, 7.5vh, 64px); }
-    .cover span { min-height: 48px; font-size: clamp(1rem, 1.3vw, 1.1875rem); }
   }
   @media (orientation: landscape) and (min-width: 560px) and (max-width: 959px) and (max-height: 500px) {
     .hero { --tall: .9; }
     .title p { font-size: 0.875rem; line-height: 1.25; }
-    .stack a { font-size: 1.125rem; }
-    .cover { padding: 6px 5px 5px 10px; }
-    .cover span { min-height: 26px; font-size: 0.9375rem; }
+  }
+
+  /* 8) 관제 스크린: 정면을 보는 큰 버튼 */
+  .scene { transition: transform .25s ease-out; }
+  .console {
+    position: relative;
+    margin: 26px 0 22px;
+    padding: 14px 12px 16px;
+    border: 3px solid #b9cdf5;
+    border-radius: 20px;
+    background: linear-gradient(#0d2a68, #061640);
+    box-shadow: 0 0 0 5px #1b2f61, 0 11px 0 4px #0a1738, 0 0 34px rgba(110, 170, 255, .5), 0 30px 34px rgba(2, 8, 30, .7);
+  }
+  .console::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 32%;
+    right: 32%;
+    top: 100%;
+    height: 32px;
+    background: linear-gradient(#0a1738, #2b4481);
+    clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+  }
+  .console h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-bottom: 12px;
+    color: #ffe9a8;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .console h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #5df2a0; box-shadow: 0 0 10px #5df2a0; }
+  .console ul { list-style: none; padding: 0; display: grid; gap: 11px; }
+  .console a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 60px;
+    padding: 8px 16px 8px 10px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 0 #93a9d8;
+    color: #0a1d47;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .12s, box-shadow .12s, background-color .12s;
+  }
+  .console .main a { background: var(--yellow); box-shadow: 0 5px 0 #b67f00; }
+  .console a svg { flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--c, none); }
+  .console li:not(.wide) svg:not(.go) { padding: 5px; }
+  .console a .go { width: 20px; height: 20px; margin-left: auto; border-radius: 0; background: none; color: #4a63a0; }
+  .console .main .go { color: #0a1d47; }
+  @media (hover: hover) {
+    .console a:hover { background: #fff3c9; transform: translateY(-3px); box-shadow: 0 8px 0 #93a9d8, 0 0 20px rgba(255, 215, 90, .7); }
+    .console .main a:hover { background: #ffe07a; box-shadow: 0 8px 0 #b67f00, 0 0 20px rgba(255, 215, 90, .8); }
+  }
+  .console a:active { transform: translateY(4px); box-shadow: 0 1px 0 #93a9d8; }
+  .console .main a:active { box-shadow: 0 1px 0 #b67f00; }
+  .console a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  @media (max-width: 374px) { .console a { gap: 10px; padding-right: 12px; font-size: 1.125rem; letter-spacing: -0.04em; } .console a svg { width: 40px; height: 40px; } .console a .go { width: 16px; height: 16px; } }
+
+  @media (min-width: 600px) {
+    .console { margin-top: 36px; padding: 22px 22px 26px; border-radius: 26px; }
+    .console h2 { font-size: 1.5rem; margin-bottom: 18px; }
+    .console ul { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .console .wide { grid-column: 1 / -1; }
+    .console a { min-height: 84px; gap: 16px; padding: 12px 18px 12px 16px; border-radius: 18px; font-size: 1.4375rem; }
+    .console .wide a { font-size: 1.625rem; }
+    .console a svg { width: 56px; height: 56px; border-radius: 15px; }
+  }
+  @media (min-width: 960px) {
+    .console { margin: 0 0 26px; }
+    .console h2 { font-size: 1.375rem; margin-bottom: 14px; }
+    .console ul { gap: 14px; }
+    .console a { min-height: clamp(62px, 10.4vh, 92px); padding: 8px 14px 8px 12px; gap: 13px; font-size: clamp(1.125rem, 1.6vw, 1.4375rem); }
+    .console .wide a { font-size: clamp(1.375rem, 1.9vw, 1.6875rem); }
+    .console a svg { width: 48px; height: 48px; border-radius: 13px; }
+    .console li:not(.wide) .go { display: none; }
+    .console li:not(.wide) a { padding-right: 6px; letter-spacing: -0.035em; }
+  }
+  @media (orientation: landscape) and (min-width: 560px) and (max-width: 959px) and (max-height: 500px) {
+    .console { margin: 0 0 12px; padding: 8px 12px 12px; border-radius: 16px; }
+    .console h2 { font-size: 0.9375rem; margin-bottom: 6px; }
+    .console ul { gap: 9px 10px; }
+    .console a, .console .wide a { min-height: 48px; padding: 4px 12px 4px 7px; gap: 10px; border-radius: 12px; font-size: 1.0625rem; }
+    .console a svg { width: 36px; height: 36px; border-radius: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .hero, .hero * { animation: none !important; transition: none !important; }
     .room b, .bot { animation: none; }
-    .room, .bookcase { transition: none; }
-    a, .scene, .portrait img { transition: none; }
-    a:hover, a:active { transform: none !important; }
+    .room { transition: none; }
+    .console a, .scene { transition: none; }
+    .console a:hover, .console a:active { transform: none; }
   }
 </style>
 </head>
@@ -858,38 +675,41 @@
     </div>
   </header>
 
-  <nav class="bookcase" aria-label="채널 링크">
-    <ul class="shelf stack">
-      <li class="main"><a href="https://www.yussamclass.com/" target="_blank" rel="noopener">
+  <nav class="console" aria-labelledby="pick">
+    <h2 id="pick">채널을 선택하세요</h2>
+    <ul>
+      <li class="wide main"><a href="https://www.yussamclass.com/" target="_blank" rel="noopener">
         <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#0b2454"/><path d="m9 18 9-8 9 8M12 16.500V26h12v-9.500" fill="none" stroke="#ffcf33" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>유쌤클래스 홈페이지</span>
         <svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-      <li><a href="https://www.yuseongkim.com" target="_blank" rel="noopener">
+      <li class="wide"><a href="https://www.yuseongkim.com" target="_blank" rel="noopener">
         <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#ffcf33"/><circle cx="18" cy="13.500" r="4.500" fill="#0b2454"/><path d="M9.500 27a8.500 7 0 0 1 17 0z" fill="#0b2454"/></svg>
         <span>김유성 소장 소개</span>
         <svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-    </ul>
-    <ul class="shelf deco">
-      <li><a class="cover" style="--c:#03b351" href="https://blog.naver.com/mindlemedia" target="_blank" rel="noopener">
+      <li><a style="--c:#03b351" href="https://blog.naver.com/mindlemedia" target="_blank" rel="noopener">
         <svg viewBox="5 5 26 26" aria-hidden="true"><path d="M11 10h5l4.500 7v-7H25v16h-5l-4.500-7v7H11z" fill="#fff"/></svg>
-        <span>네이버 블로그</span></a></li>
-      <li><a class="cover" style="--c:#eb531f" href="https://yussamclass.tistory.com/" target="_blank" rel="noopener">
+        <span>네이버 블로그</span>
+        <svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a style="--c:#eb531f" href="https://yussamclass.tistory.com/" target="_blank" rel="noopener">
         <svg viewBox="5 5 26 26" aria-hidden="true"><g fill="#fff"><circle cx="11" cy="11.500" r="2.800"/><circle cx="18" cy="11.500" r="2.800"/><circle cx="25" cy="11.500" r="2.800"/><circle cx="18" cy="18.500" r="2.800"/><circle cx="18" cy="25.500" r="2.800"/></g></svg>
-        <span>티스토리 블로그</span></a></li>
-      <li><a class="cover" style="--c:#e60012" href="https://www.youtube.com/c/kyseong3" target="_blank" rel="noopener">
+        <span>티스토리 블로그</span>
+        <svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a style="--c:#e60012" href="https://www.youtube.com/c/kyseong3" target="_blank" rel="noopener">
         <svg viewBox="5 5 26 26" aria-hidden="true"><rect x="7" y="10" width="22" height="16" rx="5" fill="#fff"/><path d="M15.500 14v8l6.500-4z" fill="#e60012"/></svg>
-        <span>유튜브</span></a></li>
-    </ul>
-    <ul class="shelf deco end">
-      <li><a class="cover" style="--c:linear-gradient(20deg,#f58529,#d62976 50%,#7a35b8)" href="https://www.instagram.com/yussamclass" target="_blank" rel="noopener">
+        <span>유튜브</span>
+        <svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a style="--c:linear-gradient(20deg,#f58529,#d62976 50%,#7a35b8)" href="https://www.instagram.com/yussamclass" target="_blank" rel="noopener">
         <svg viewBox="5 5 26 26" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.300"><rect x="9" y="9" width="18" height="18" rx="5.500"/><circle cx="18" cy="18" r="4.300"/></g><circle cx="23" cy="13" r="1.400" fill="#fff"/></svg>
-        <span>인스타그램</span></a></li>
-      <li><a class="cover" style="--c:#1b1b1f" href="https://www.threads.com/@yussamclass" target="_blank" rel="noopener">
+        <span>인스타그램</span>
+        <svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a style="--c:#1b1b1f" href="https://www.threads.com/@yussamclass" target="_blank" rel="noopener">
         <svg viewBox="5 5 26 26" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round"><circle cx="18" cy="18" r="4"/><path d="M22 14v5.500a2.700 2.700 0 0 0 5.400 0V18a9.400 9.400 0 1 0-4 7.700"/></g></svg>
-        <span>쓰레드</span></a></li>
-      <li><a class="cover" style="--c:#1877f2" href="https://www.facebook.com/dandelionmedia1004" target="_blank" rel="noopener">
+        <span>쓰레드</span>
+        <svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      <li><a style="--c:#1877f2" href="https://www.facebook.com/dandelionmedia1004" target="_blank" rel="noopener">
         <svg viewBox="5 5 26 26" aria-hidden="true"><path d="M19.800 28v-8.600h3.100l.6-3.700h-3.700v-2.300c0-1.100.5-2 2.100-2h1.700V8.200s-1.500-.2-2.900-.2c-3 0-4.900 1.800-4.900 5v2.700h-3.300v3.700h3.300V28z" fill="#fff"/></svg>
-        <span>페이스북</span></a></li>
+        <span>페이스북</span>
+        <svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
     </ul>
   </nav>
 </main>
@@ -903,7 +723,7 @@
     });
   }
 
-  // 캐릭터: 걷기 → 인사 → 책장 안내를 반복. 누르면 점프, 책에 마우스를 올리면 책장을 가리킴
+  // 캐릭터: 걷기 → 인사 → 채널 안내를 반복. 누르면 점프, 버튼에 마우스를 올리면 스크린을 가리킴
   if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     const hero = document.querySelector('.hero'), bubble = hero.querySelector('.bubble');
     let timer, step = 0;
@@ -918,7 +738,7 @@
       [2600, 'wave', { say: '안녕하세요!' }],
       [900, 'idle', {}],
       [1800, 'walk', { look: 1, walk: .2 }],
-      [2600, 'point', { say: '책을 눌러보세요', look: 1 }],
+      [2600, 'point', { say: '채널을 눌러보세요', look: 1 }],
       [3600, 'walk', { look: -1, walk: -.2, slow: true }],
       [1500, 'idle', { look: -1 }],
       [1800, 'walk', { look: 1, walk: 0 }],
@@ -932,7 +752,7 @@
     };
     const interrupt = (ms, pose, options) => { clearTimeout(timer); step = 7; act(pose, { walk: 0, ...options }); if (ms) timer = setTimeout(next, ms); };
     hero.addEventListener('click', () => interrupt(1300, 'jump', { say: '반가워요!' }));
-    if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.bookcase a').forEach(a => {
+    if (matchMedia('(hover: hover)').matches) document.querySelectorAll('.console a').forEach(a => {
       a.addEventListener('pointerenter', () => interrupt(0, 'point', { say: a.innerText.trim(), look: 1 }));
       a.addEventListener('pointerleave', () => interrupt(900, 'idle', {}));
     });
