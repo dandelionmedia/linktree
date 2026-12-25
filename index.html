@@ -556,6 +556,7 @@
     .console a, .console .wide a { min-height: 48px; padding: 4px 12px 4px 7px; gap: 10px; border-radius: 12px; font-size: 1.0625rem; }
     .console a svg { width: 36px; height: 36px; border-radius: 10px; }
   }
+  .notice { margin-top: 14px; color: #c3d2f7; font-size: 0.8125rem; line-height: 1.4; text-align: center; }
   @media (prefers-reduced-motion: reduce) {
     .hero, .hero * { animation: none !important; transition: none !important; }
     .room b, .bot { animation: none; }
@@ -711,6 +712,7 @@
         <span>페이스북</span>
         <svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="m7 3 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
     </ul>
+    <p class="notice">방문 통계를 위해 구글 애널리틱스(쿠키)를 사용합니다.</p>
   </nav>
 </main>
 <script>
@@ -759,6 +761,24 @@
     // 첫 장면: 위에서 착지하며 등장
     act('land');
     timer = setTimeout(next, 1150);
+  }
+
+  // 방문·클릭 통계 (Google Analytics 4): 실제 주소에서만 기록하고, 버튼마다 "클릭_이름" 이벤트를 보냄
+  if (location.hostname === 'dandelionmedia.github.io') {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', 'G-Z446RYJPZ4');
+    const tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-Z446RYJPZ4';
+    document.head.append(tag);
+    document.querySelectorAll('.console a').forEach(a => {
+      const name = a.innerText.trim();
+      const count = () => gtag('event', `클릭_${name.replace(/\s+/g, '_')}`, { button_name: name, link_url: a.href });
+      a.addEventListener('click', count);
+      a.addEventListener('auxclick', e => { if (e.button === 1) count(); }); // 마우스 휠 클릭
+    });
   }
 </script>
 </body>
